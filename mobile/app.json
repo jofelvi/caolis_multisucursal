@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "Caolis POS",
+    "slug": "caolis-pos",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0C0A09"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.caolis.pos",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Necesitamos tu ubicacion para verificar que estas en el club al registrar asistencia",
+        "NSCameraUsageDescription": "Necesitamos la camara para tomar la selfie de asistencia",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0C0A09"
+      },
+      "edgeToEdgeEnabled": true,
+      "softwareKeyboardLayoutMode": "pan",
+      "package": "com.caolis.pos",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single",
+      "name": "Caolis POS",
+      "shortName": "Caolis",
+      "themeColor": "#F59E0B",
+      "backgroundColor": "#0C0A09"
+    },
+    "experiments": {
+      "baseUrl": "/app"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Necesitamos tu ubicacion para verificar que estas en el club al registrar asistencia"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a860b47c-95cf-4736-99f6-d12109b8ca9c"
+      }
+    },
+    "owner": "jofelvi"
+  }
+}

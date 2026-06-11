@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   SISTEMA DE TEMAS - OdinSys Enterprise
+   Para cambiar la paleta, edita SOLO las variables de :root
+   y [data-theme="light"] abajo.
+   ============================================================ */
+
+/* TEMA OSCURO (default) — Premium Obsidian & Vibrant Indigo */
+:root {
+  --bg-page:     #09090B;   /* Fondo base — super oscuro, elegante     */
+  --bg-surface:  #111113;   /* Cards y paneles con un ligero contraste */
+  --bg-elevated: #1A1A1E;   /* Modales, dropdowns flotantes            */
+  --bg-sidebar:  #000000;   /* Sidebar ultra-oscuro (Black puro)       */
+  --clr-line:    #27272A;   /* Bordes sutiles e imperceptibles         */
+  --clr-line-hover: #3F3F46;/* Bordes al pasar el mouse                */
+  --text-content: #FAFAFA;  /* Texto principal brillante y nítido      */
+  --text-dim:    #A1A1AA;   /* Texto secundario jerarquía visual       */
+  
+  /* Colores de Marca */
+  --clr-primary: #6366F1;   /* Indigo 500 — moderno y vibrante         */
+  --clr-primary-dark: #4F46E5;
+  --clr-primary-light: #818CF8;
+  --clr-accent:  #EAB308;   /* Yellow 500 — el toque "Arena" interactivo*/
+  
+  /* Colores de Estado */
+  --clr-success: #10B981;   /* Verde esmeralda (cobros y éxitos)       */
+  --clr-danger:  #F43F5E;   /* Rojo rosa vibrante (alertas y errores)  */
+  --clr-warning: #F97316;   /* Naranja moderno (advertencias)          */
+  
+  /* Toast */
+  --toast-bg: #1A1A1E;
+  --toast-text: #FAFAFA;
+}
+
+/* TEMA CLARO — Minimalismo Clean & Crisp */
+[data-theme="light"] {
+  --bg-page:     #F4F4F5;   /* Fondo gris muy claro y suave            */
+  --bg-surface:  #FFFFFF;   /* Paneles en blanco puro                  */
+  --bg-elevated: #FAFAFA;   /* Elementos elevados suaves               */
+  --bg-sidebar:  #FFFFFF;   /* Sidebar claro para legibilidad perfecta */
+  --clr-line:    #E4E4E7;   /* Bordes grises suaves                    */
+  --clr-line-hover: #D4D4D8;
+  --text-content: #09090B;  /* Texto principal con alto contraste      */
+  --text-dim:    #71717A;   /* Texto secundario legibilidad perfecta   */
+  
+  --clr-primary: #9333EA;   /* Purple 600                              */
+  --clr-primary-dark: #7E22CE; /* Purple 700 */
+  --clr-primary-light: #A855F7; /* Purple 500 */
+  --clr-accent:  #D97706;   /* Ámbar oscuro para fondos claros         */
+  
+  --clr-success: #059669;   /* Verde fuerte                            */
+  --clr-danger:  #E11D48;   /* Rojo encendido                          */
+  --clr-warning: #D97706;   /* Naranja/Ámbar                           */
+  
+  /* Toast */
+  --toast-bg: #FFFFFF;
+  --toast-text: #09090B;
+}
+
+/* Mapeo a utilidades Tailwind */
+@theme inline {
+  /* Fondos temáticos */
+  --color-page:     var(--bg-page);
+  --color-surface:  var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-sidebar:  var(--bg-sidebar);
+  /* Borde */
+  --color-line:     var(--clr-line);
+  /* Texto */
+  --color-content:  var(--text-content);
+  --color-dim:      var(--text-dim);
+  /* Marca */
+  --color-brand:         var(--clr-primary);
+  --color-brand-dark:    var(--clr-primary-dark);
+  --color-brand-light:   var(--clr-primary-light);
+  --color-accent:        var(--clr-accent);
+  --color-ok:            var(--clr-success);
+  --color-danger:        var(--clr-danger);
+  --color-warn:          var(--clr-warning);
+  /* Fuentes */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-content);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar principal de alta calidad */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--clr-line);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--clr-line-hover);
+}
+
+/* Scrollbar del sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px; /* Aún más fino en el sidebar para look moderno */
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--clr-line);
+  border-radius: 2px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--clr-line-hover);
+}
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-line) transparent;
+}

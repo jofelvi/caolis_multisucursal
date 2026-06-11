@@ -1,0 +1,5 @@
+packages:
+  - packages/*
+  - apps/*
+
+approveBuildsPackages: '@nestjs/core bcrypt mongodb-memory-server unrs-resolver'

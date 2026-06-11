@@ -1,0 +1,6 @@
+apps/
+packages/
+print-service/
+scripts/
+pnpm-workspace.yaml
+*.md

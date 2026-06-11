@@ -1,0 +1,76 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+.next/
+/out/
+
+# production
+/build
+dist/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env
+.env.local
+.env.production
+.env*.local
+
+# Firebase credentials - NEVER commit
+serviceAccountKey.json
+**/serviceAccountKey.json
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# IDE
+.idea/
+.vscode/
+
+# Mobile
+mobile/.expo/
+mobile/android/
+mobile/ios/
+
+# Print service
+print-service/certs/
+print-service-linux/certs/
+
+# Claude
+.claude/
+
+# Archivos temporales y zips
+*.zip
+*.log
+build-output.txt
+firestore-debug.log
+query-comisiones.mjs
+
+# Screenshots sueltos en raiz
+/img*.png
+.env.vps*

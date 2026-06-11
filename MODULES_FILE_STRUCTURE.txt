@@ -1,0 +1,155 @@
+NestJS MODULES - COMPLETE FILE STRUCTURE
+==========================================
+
+PHASE 1: USERS MODULE
+─────────────────────
+apps/api/src/modules/users/
+├── dto/
+│   └── update-user.dto.ts                    (PartialType of user fields)
+├── users.controller.ts                       (5 endpoints with role guards)
+├── users.service.ts                          (CRUD service + findByEmail)
+└── users.module.ts                           (Reuses User schema from auth)
+
+PHASE 2a: CATEGORIES MODULE
+────────────────────────────
+apps/api/src/modules/categories/
+├── schemas/
+│   └── category.schema.ts                    (name, description, isActive, isForSale, imageUrl)
+├── dto/
+│   ├── create-category.dto.ts               (All fields optional except name)
+│   └── update-category.dto.ts               (PartialType)
+├── categories.controller.ts                  (5 CRUD endpoints + role guards)
+├── categories.service.ts                     (CRUD service)
+└── categories.module.ts                      (Module definition)
+
+PHASE 2b: TABLES MODULE
+───────────────────────
+apps/api/src/modules/tables/
+├── schemas/
+│   └── table.schema.ts                       (Uses TableStatusEnum)
+├── dto/
+│   ├── create-table.dto.ts
+│   ├── update-table.dto.ts                  (PartialType)
+│   └── update-table-status.dto.ts           (CRITICAL: status + isAvailable + orderId)
+├── tables.controller.ts                      (6 endpoints including /status endpoint)
+├── tables.service.ts                         (CRUD service + updateStatus method)
+└── tables.module.ts                          (Module definition)
+
+PHASE 2c: CUSTOMERS MODULE
+──────────────────────────
+apps/api/src/modules/customers/
+├── schemas/
+│   └── customer.schema.ts                    (Uses IdentificationType enum)
+├── dto/
+│   ├── create-customer.dto.ts               (name required, rest optional)
+│   └── update-customer.dto.ts               (PartialType)
+├── customers.controller.ts                   (7 endpoints including search & by-member)
+├── customers.service.ts                      (CRUD service + search + findByMemberAction)
+└── customers.module.ts                       (Module definition)
+
+UPDATED FILES
+─────────────
+apps/api/src/app.module.ts                    (Added all 4 new modules to imports)
+
+TOTAL FILES CREATED: 30
+TOTAL CONTROLLERS: 4
+TOTAL SERVICES: 4
+TOTAL SCHEMAS: 4
+TOTAL DTOs: 10
+TOTAL MODULES: 4
+
+ENDPOINTS SUMMARY
+=================
+
+USERS (5 endpoints):
+  GET    /api/users                          (ADMIN only)
+  GET    /api/users/:id
+  GET    /api/users/by-email/:email
+  PATCH  /api/users/:id
+  DELETE /api/users/:id                      (ADMIN only)
+
+CATEGORIES (5 endpoints):
+  GET    /api/categories
+  GET    /api/categories/:id
+  POST   /api/categories                     (ADMIN, MANAGER)
+  PATCH  /api/categories/:id                 (ADMIN, MANAGER)
+  DELETE /api/categories/:id                 (ADMIN, MANAGER)
+
+TABLES (6 endpoints):
+  GET    /api/tables?status=X                (optional filter)
+  GET    /api/tables/:id
+  POST   /api/tables                         (ADMIN, MANAGER)
+  PATCH  /api/tables/:id                     (ADMIN, MANAGER)
+  PATCH  /api/tables/:id/status              (ADMIN, MANAGER, WAITER) - CRITICAL
+  DELETE /api/tables/:id                     (ADMIN, MANAGER)
+
+CUSTOMERS (7 endpoints):
+  GET    /api/customers
+  GET    /api/customers/:id
+  GET    /api/customers/search?q=X
+  GET    /api/customers/by-member/:action
+  POST   /api/customers
+  PATCH  /api/customers/:id
+  DELETE /api/customers/:id                  (ADMIN, MANAGER)
+
+TOTAL ENDPOINTS: 23
+
+CRITICAL IMPLEMENTATION NOTES
+=============================
+
+1. USERS MODULE
+   - Reuses User schema from auth/schemas/user.schema.ts
+   - Password hash is automatically excluded from responses
+   - Email uniqueness is enforced on updates
+
+2. CATEGORIES MODULE
+   - Standard CRUD module with soft delete (isActive = false)
+   - All endpoints except GET require JWT authentication
+   - ADMIN and MANAGER roles can create/update/delete
+
+3. TABLES MODULE (CRITICAL - PREVENTS "RED TABLE" BUG)
+   - updateStatus() endpoint handles the critical 3-field update
+   - When occupying table: { status: 'OCCUPIED', isAvailable: false, orderId: <id> }
+   - When releasing table: { status: 'ISAVAILABLE', isAvailable: true, orderId: null }
+   - BOTH status AND isAvailable must be updated together
+   - Optional status filter: GET /api/tables?status=OCCUPIED
+
+4. CUSTOMERS MODULE
+   - Search functionality across name, email, phone
+   - Member credit system fields included in schema
+   - Link to users collection via linkedUserId
+   - Supports multiple identification types (V, E, J, G, A)
+
+COLLECTIONS IN MONGODB
+======================
+- users           (from auth module, now also exposed via UsersModule)
+- categories      (new)
+- tables          (new)
+- customers       (new)
+
+All collections have:
+- _id (auto-generated by MongoDB)
+- createdAt (timestamp)
+- updatedAt (timestamp)
+- isActive (boolean, soft delete pattern)
+
+AUTHENTICATION & AUTHORIZATION
+================================
+All endpoints:
+- Require JWT Bearer token in Authorization header
+- Use JwtAuthGuard for authentication
+- Use RolesGuard for role-based access control
+- Use @Roles() decorator to specify allowed roles
+
+Public endpoint (no auth needed):
+- /api/auth/login
+- /api/auth/register
+
+TECHNOLOGY STACK
+================
+- Framework: NestJS
+- Database: MongoDB with Mongoose ODM
+- Authentication: JWT with Passport
+- Validation: class-validator
+- API Documentation: Swagger/OpenAPI
+- Type Safety: TypeScript with @arena/types package

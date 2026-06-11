@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Arena Restobar - Impresion
+Comment=Servicio de impresion termica para Arena Restobar
+Exec=bash -c 'cd "$(dirname "%k")" && bash iniciar.sh; read -p "Presiona Enter para cerrar..."'
+Terminal=true
+Type=Application
+Icon=printer
+Categories=Utility;
